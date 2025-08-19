@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebuah Pesan Semangat untuk Sekar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === PENGATURAN DASAR & LATAR BELAKANG AURORA === */
+        :root {
+            --glow-color: hsl(270, 80%, 90%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0c0a1b;
+            color: #f0f0f0;
+            overflow: hidden; /* Mencegah scroll karena elemen animasi */
+            padding: 20px;
+        }
+
+        .background-aurora {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: move-blob 20s infinite alternate;
+        }
+
+        .aurora-blob:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: #ff3cac;
+            top: -150px;
+            left: -200px;
+        }
+
+        .aurora-blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #7f5af0;
+            bottom: -100px;
+            right: -150px;
+            animation-duration: 25s;
+        }
+        
+        @keyframes move-blob {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+        /* === KARTU UTAMA DENGAN EFEK KACA & KILAU === */
+        .card {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Efek kilau yang mengikuti kursor */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 0);
+            left: var(--x, 0);
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(var(--glow-color), transparent, transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+        }
+
+        .card:hover::before {
+            opacity: 0.1;
+        }
+
+        /* === KONTEN & TIPOGRAFI === */
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .title .highlight {
+            color: var(--glow-color);
+            text-shadow: 0 0 20px var(--glow-color);
+        }
+
+        #quote-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 35px 0;
+            padding: 15px;
+            font-weight: 400;
+            opacity: 0; /* Awalnya transparan untuk animasi */
+        }
+        
+        .quote-animation {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* === TOMBOL DENGAN EFEK RIAK (RIPPLE) === */
+        .ripple-btn {
+            position: relative;
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .ripple-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+        }
+
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* === ANIMASI KELOPAK BUNGA JATUH === */
+        .petal {
+            position: absolute;
+            top: -50px;
+            background: #ffb8c6;
+            border-radius: 10% 80% 10% 80%;
+            opacity: 0.8;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* === DESAIN RESPONSIVE === */
+        @media (max-width: 600px) {
+            .card { padding: 30px; }
+            .title { font-size: 2rem; }
+            #quote-text { font-size: 1.1rem; min-height: 120px; }
+            .ripple-btn { padding: 12px 30px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-aurora">
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+    </div>
+    <div id="petal-container"></div>
+    
+    <main class="card">
+        <h1 class="title">
+            Pesan Semangat <br> untuk <span class="highlight">Sekar</span>
+        </h1>
+        
+        <p id="quote-text">...</p>
+        
+        <button id="new-quote-btn" class="ripple-btn">Buka Pesan Baru</button>
+    </main>
+
+    <script>
+        // === LOGIKA UNGKAPAN SEMANGAT ===
+        const quotes = [
+            "Sekar, di setiap kelopak yang jatuh, ada harapan baru yang tumbuh. Kamu luar biasa, jangan pernah lupa itu.",
+            "Lihatlah keindahan di sekitarmu, Sekar. Kamu adalah bagian dari keindahan itu. Teruslah bersinar!",
+            "Hai Sekar, bahkan bunga paling cantik pun butuh waktu untuk mekar. Percayalah pada prosesmu sendiri.",
+            "Untuk Sekar: Setiap tantangan adalah pupuk yang membuatmu tumbuh lebih kuat dan lebih indah. Semangat!",
+            "Sekar, kamu seindah bunga sakura di musim semi. Biarkan duniamu melihat warnamu yang sesungguhnya.",
+            "Layaknya bunga yang menghadap matahari, hadapilah harimu dengan optimisme, Sekar. Kamu pasti bisa!",
+            "Sekar, ingatlah bahwa setelah hujan lebat sekalipun, bunga akan tetap mekar. Badai ini pasti berlalu.",
+            "Jangan bandingkan dirimu dengan orang lain. Setiap bunga mekar pada waktunya sendiri, dan waktumu akan tiba, Sekar.",
+            "Untuk Sekar yang kuat: Akar yang dalam tidak takut pada angin. Kamu punya kekuatan itu di dalam dirimu.",
+            "Hai Sekar, semoga hari ini memberimu alasan untuk tersenyum, sama seperti bunga yang mekar di pagi hari."
+        ];
+
+        const quoteTextElement = document.getElementById('quote-text');
+        const newQuoteButton = document.getElementById('new-quote-btn');
+        let currentQuoteIndex = -1;
+
+        function generateNewQuote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === currentQuoteIndex);
+            
+            currentQuoteIndex = randomIndex;
+            
+            quoteTextElement.classList.remove('quote-animation');
+            void quoteTextElement.offsetWidth; 
+            
+            quoteTextElement.textContent = quotes[randomIndex];
+            quoteTextElement.classList.add('quote-animation');
+        }
+        
+        // Menampilkan quote pertama saat halaman dimuat
+        setTimeout(generateNewQuote, 500);
+
+        // === EFEK KILAU MENGIKUTI KURSOR ===
+        const card = document.querySelector('.card');
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--x', `${x}px`);
+            card.style.setProperty('--y', `${y}px`);
+        });
+
+        // === EFEK RIAK (RIPPLE) PADA TOMBOL ===
+        newQuoteButton.addEventListener('click', function(e) {
+            generateNewQuote(); // Panggil fungsi quote
+            
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+
+            this.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+
+        // === LOGIKA ANIMASI BUNGA SAKURA BERJATUHAN ===
+        const petalContainer = document.getElementById('petal-container');
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            const size = Math.random() * 15 + 10; // Ukuran kelopak 10px - 25px
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 5 + 8; // Durasi jatuh 8s - 13s
+
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size / 2}px`;
+            petal.style.left = `${startX}px`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `${Math.random() * 5}s`;
+            
+            // Variasi warna
+            const colors = ['#ffb8c6', '#fff1f4', '#ffd1dc'];
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            petalContainer.appendChild(petal);
+
+            // Hapus kelopak setelah animasi selesai untuk menjaga performa
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000 + 5000);
+        }
+
+        // Membuat kelopak bunga secara berkala
+        setInterval(createPetal, 400);
+
+    </script>
+</body>
+</html>
